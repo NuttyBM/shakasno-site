@@ -1,0 +1,61 @@
+# Shaka Sno ATX website
+
+Rebuild of shakasnoatx.com (currently a LeadConnector / GoHighLevel funnel) as a fast static site on Cloudflare Pages. Hawaiian shave ice trailer at 12915 Nutty Brown Rd., Austin, TX 78737.
+
+## Stack & commands
+
+- Astro 7 + Tailwind CSS v4, static output → `dist/`, hosted on Cloudflare Pages. Node 22.12+.
+- `npm install` · `npm run dev` (http://localhost:4321) · `npm run build` · `npm run preview`
+- `npm run build` first runs `scripts/fetch-images.mjs`, which downloads the original photos from the old site's CDN into `public/images/` if they're missing. **Run it once on a computer with normal internet and commit `public/images/`** so the site stops depending on the old host.
+- `npm run dev:functions`: builds and runs the site with the contact form function at http://localhost:8788 (put `FORM_WEBHOOK_URL=...` in `.dev.vars` to test).
+
+## Where things live
+
+- `src/data/site.ts`: **all business content** (phone, address, hours, signature bowls, special, FAQ, event packages, gift card links). Edit here, not in page markup. `TODO` comments mark content the old site was missing.
+- `src/layouts/Site.astro`: header, footer, mobile Call / Directions / Book bar, SEO tags and LocalBusiness schema.
+- `src/pages/`: `/`, `/menu`, `/events`, `/giftcards`, `/contact-us`, `/thanks`, `/privacy-policy`, `404`, `sitemap.xml`.
+- `functions/api/contact.ts`: Pages Function behind the contact and event-quote forms. Forwards each submission as JSON to `FORM_WEBHOOK_URL`.
+- `public/_redirects`: 301s from old URLs (`/home`, `/events-383196`). `public/_headers`: security and cache headers.
+- `ss-reference/`: inventory of the old site (text, links, image sources).
+
+## Design: "Island Stand"
+
+- Colors (tokens in `src/styles/global.css`): `ocean-950/900/ocean` deep teals, `lagoon`, `hibiscus` (main CTA), `banana` (secondary CTA), `sand`/`shell` backgrounds, `ink` text.
+- Rainbow stripe motif (strawberry / banana / blue raspberry) from the signature Shaka Sno Rainbow bowl.
+- Type: Fredoka (headings, rounded and friendly), Nunito (body).
+- Mobile-first: check every page at 390px.
+
+## Deploy to Cloudflare Pages
+
+1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick `NuttyBM/shakasno-site`.
+2. Framework preset **Astro**. Build command `npm run build`, output directory `dist`. Env var `NODE_VERSION=22.12.0` if needed (`.node-version` is included).
+3. Settings → Variables and secrets: add `FORM_WEBHOOK_URL` (see below).
+4. When happy with the `*.pages.dev` preview, add the custom domain `shakasnoatx.com` (+ `www`) to the Pages project and point DNS away from LeadConnector.
+
+### Contact form
+
+The form posts to `/api/contact`, which sends JSON (`name, email, phone, kind, event_date, event_type, guests, message, sms_consent, source, submitted_at`) to `FORM_WEBHOOK_URL`. Easiest options:
+- **GoHighLevel inbound webhook** (Automation → Workflow → Inbound Webhook trigger): keeps leads and SMS opt-ins flowing into the CRM you already use.
+- Zapier / Make webhook → email, Google Sheet, etc.
+Without the variable the form shows "please call or text us" instead of failing silently.
+
+## Improvements over the old site
+
+- **Speed:** static HTML on Cloudflare's edge instead of a heavy funnel builder; images cached a week, assets forever.
+- **SEO:** real page titles and descriptions, canonical URLs, Open Graph, `IceCreamShop` + `FAQPage` structured data, sitemap, robots.txt, 301s from old URLs.
+- **Mobile:** sticky Call / Directions / Book bar, tap-to-call everywhere, readable layout at 390px.
+- **Events page converts better:** packages as cards, "why us" list, and a quote form that asks for date, event type and guest count up front.
+- **Fixed broken bits:** Privacy Policy and Terms links pointed to example.com; nav logo linked to `/www.shakasnoatx.com`; HOURS heading was empty on every page; menu page had no menu text.
+- **Accessibility:** alt text, skip link, focus styles, semantic headings, `details`-based FAQ that works without JS.
+- **Content in one file** (`src/data/site.ts`), so updating the special or hours is a one-line change.
+
+## Open questions (confirm with the owner)
+
+1. **Menu:** the old `/menu` page is a single image. Transcribe it into `menuSections` (flavors, sizes, prices, toppings) so customers and Google can read it.
+2. **Hours:** never listed on the old site. Add a regular schedule to `hours`, or keep the "check Instagram" message.
+3. **Email:** hidden behind Cloudflare email protection on the old site. Add it to `business.email`.
+4. **Special of the month:** only an image on the old site. Add its name and description.
+5. **Event pricing:** confirm $4 limited-menu price and what the full menu costs per serving.
+6. **Privacy policy:** `/privacy-policy` is a draft (needed for SMS/A2P compliance). Owner should review. The old site's Terms of Service link was a placeholder; add terms only if wanted.
+7. **Location:** same address as Pickle Pit Stop. Worth cross-linking the two sites?
+8. **Logo:** the old logo PNG is used as-is. A transparent / SVG version would look sharper.

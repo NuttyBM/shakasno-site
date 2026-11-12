@@ -1,0 +1,105 @@
+---
+import Site from '../layouts/Site.astro';
+import TreatCard from '../components/TreatCard.astro';
+import Hours from '../components/Hours.astro';
+import { business, favorites, special, faqs, events } from '../data/site';
+---
+<Site>
+  <section class="relative overflow-hidden bg-ocean-900 text-white">
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-10 md:grid-cols-2 md:pt-16">
+      <div>
+        <p class="font-display text-xl font-medium text-banana">Aloha, Austin 🤙</p>
+        <h1 class="mt-2 text-5xl font-bold leading-[1.05] sm:text-6xl">Hawaiian shave ice, <span class="text-lagoon">fluffy</span> as fresh snow.</h1>
+        <p class="mt-5 max-w-lg text-lg text-white/85">{business.heroBlurb}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/menu" class="btn-primary">See the menu</a>
+          <a href="/events" class="btn-secondary">Book us for an event</a>
+        </div>
+        <p class="mt-6 text-sm text-white/75">📍 {business.address.street}, {business.address.city} · <a href={business.mapsUrl} class="underline" rel="noopener">Directions</a></p>
+      </div>
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-full bg-lagoon/25 blur-3xl"></div>
+        <div class="photo-frame relative mx-auto aspect-square max-w-md overflow-hidden rounded-[2.5rem] ring-8 ring-white/10">
+          <img src="/images/rainbow.png" alt="Shaka Sno Rainbow shave ice" width="800" height="800" fetchpriority="high" class="h-full w-full object-cover" onerror="this.style.opacity=0" />
+        </div>
+      </div>
+    </div>
+    <div class="wave-bottom absolute inset-x-0 -bottom-px h-4 rotate-180 bg-sand"></div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16" aria-labelledby="favs">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-display text-lg font-medium text-hibiscus">Our enduring favorites</p>
+        <h2 id="favs" class="text-4xl font-bold text-ocean-900">Discover your favorite flavor</h2>
+      </div>
+      <a href="/menu" class="font-display text-lg font-semibold text-ocean underline">Full menu →</a>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {favorites.map((t) => <TreatCard treat={t} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4" aria-labelledby="special">
+    <div class="grid items-center gap-8 overflow-hidden rounded-[2rem] bg-shell md:grid-cols-2">
+      <div class="photo-frame aspect-[4/3] h-full">
+        <img src={special.image} alt={special.alt} loading="lazy" class="h-full w-full object-cover" onerror="this.style.opacity=0" />
+      </div>
+      <div class="p-8">
+        <span class="rounded-full bg-hibiscus px-3 py-1 text-sm font-bold uppercase tracking-wide text-white">Limited time</span>
+        <h2 id="special" class="mt-4 text-3xl font-bold text-ocean-900">{special.name || 'Special of the month'}</h2>
+        <p class="mt-3 text-lg text-ink/80">{special.description}</p>
+        <a href={business.social.instagram} rel="noopener" class="btn-secondary mt-6">Follow @shakasnoatx</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-16 max-w-6xl px-4" aria-labelledby="events-teaser">
+    <div class="relative overflow-hidden rounded-[2rem] bg-ocean text-white">
+      <div class="rainbow-stripe h-2"></div>
+      <div class="grid gap-8 p-8 md:grid-cols-[1.4fr_1fr] md:p-12">
+        <div>
+          <h2 id="events-teaser" class="text-3xl font-bold sm:text-4xl">{events.headline}</h2>
+          <p class="mt-3 text-lg text-white/85">School fundraisers, corporate events, team parties and weddings. We serve 100–150 bowls an hour from a self-contained trailer.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/events#book" class="btn-sun">Get a quote</a>
+            <a href="/events" class="btn-secondary">See packages</a>
+          </div>
+        </div>
+        <ul class="grid content-center gap-2 font-display text-lg">
+          {events.types.map((t) => <li class="rounded-2xl bg-white/10 px-4 py-2">✓ {t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-16 grid max-w-6xl gap-10 px-4 md:grid-cols-[1.5fr_1fr]" aria-labelledby="faq">
+    <div>
+      <h2 id="faq" class="text-3xl font-bold text-ocean-900">Shave ice 101</h2>
+      <div class="mt-6 divide-y divide-ink/10 rounded-3xl bg-white px-6 ring-1 ring-ink/5">
+        {faqs.map((f) => (
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold text-ocean-900 [&::-webkit-details-marker]:hidden">
+              {f.q}<span class="text-2xl text-hibiscus transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-2 text-ink/80">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <aside class="h-fit rounded-3xl bg-white p-6 ring-1 ring-ink/5">
+      <h2 class="text-2xl font-bold text-ocean-900">Come see us</h2>
+      <address class="mt-3 not-italic">{business.address.street}<br />{business.address.city}, {business.address.region} {business.address.zip}</address>
+      <div class="mt-4"><Hours /></div>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href={business.mapsUrl} rel="noopener" class="btn-primary !text-base">Directions</a>
+        <a href={business.phoneHref} class="btn-secondary !text-base">{business.phone}</a>
+      </div>
+    </aside>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  })} />
+</Site>

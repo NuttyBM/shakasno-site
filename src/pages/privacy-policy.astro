@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import { business } from '../data/site';
+// DRAFT: the old site's Privacy Policy link pointed to example.com. Have the owner review this text before launch.
+---
+<Site title="Privacy Policy" noindex>
+  <PageHero title="Privacy policy" intro="Last updated November 2026." />
+  <article class="prose mx-auto max-w-3xl space-y-4 px-4 py-12 text-ink/85 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ocean-900">
+    <p>{business.name} ("we") respects your privacy. This policy explains what we collect through this website and how we use it.</p>
+    <h2>What we collect</h2>
+    <p>When you send us a message or request an event quote, we collect the details you enter: your name, email, phone number, and the information about your event. Gift card purchases are handled by Square under Square's own privacy policy.</p>
+    <h2>How we use it</h2>
+    <p>We use your information only to reply to you, plan your event, and, if you opt in, send you text messages about our hours, pop-ups and specials. We do not sell or rent your information.</p>
+    <h2>Text messages (SMS)</h2>
+    <p>If you check the SMS consent box, you agree to receive texts from {business.name} at the number you provide. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe at any time, or HELP for help. Mobile numbers and SMS opt-in consent will not be shared with third parties or affiliates for marketing purposes.</p>
+    <h2>Contact</h2>
+    <p>Questions about this policy? Call or text {business.phone}.</p>
+  </article>
+</Site>

@@ -1,0 +1,5 @@
+# Old LeadConnector URLs → new paths (301)
+/home                 /                 301
+/events-383196        /events           301
+/events-383196/       /events           301
+/www.shakasnoatx.com  /                 301

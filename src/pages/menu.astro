@@ -1,0 +1,50 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import TreatCard from '../components/TreatCard.astro';
+import { favorites, glossary, menuImage, menuSections } from '../data/site';
+---
+<Site title="Menu" description="The full Shaka Sno ATX shave ice menu: flavors, sizes, stuffed and snowcap options, sugar-free and dye-free choices.">
+  <PageHero kicker="Shaka Sno's menu" title="Pick your flavors, pile on the toppings" intro="Finely shaved ice that soaks up every drop of syrup. Go stuffed, add a snowcap, or keep it classic." />
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {glossary.map((g) => (
+        <div class="rounded-3xl bg-white p-5 ring-1 ring-ink/5">
+          <p class="font-display text-xl font-semibold text-hibiscus">{g.term}</p>
+          <p class="mt-1 text-ink/80">{g.meaning}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {menuSections.length > 0 ? (
+    <section class="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-2">
+      {menuSections.map((s) => (
+        <div class="rounded-3xl bg-white p-6 ring-1 ring-ink/5">
+          <h2 class="text-2xl font-bold text-ocean-900">{s.title}</h2>
+          {s.note && <p class="mt-1 text-sm text-ink/70">{s.note}</p>}
+          <ul class="mt-4 divide-y divide-ink/10">
+            {s.items.map((i) => (
+              <li class="flex justify-between gap-4 py-2"><span><span class="font-semibold">{i.name}</span>{i.desc && <span class="block text-sm text-ink/70">{i.desc}</span>}</span>{i.price && <span class="font-display font-semibold text-ocean">{i.price}</span>}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  ) : (
+    <section class="mx-auto max-w-3xl px-4">
+      <h2 class="text-3xl font-bold text-ocean-900">Full menu</h2>
+      <figure class="photo-frame mt-6 overflow-hidden rounded-3xl ring-1 ring-ink/5">
+        <img src={menuImage.src} alt={menuImage.alt} loading="lazy" class="w-full" onerror="this.style.minHeight='16rem';this.style.opacity=0" />
+      </figure>
+    </section>
+  )}
+
+  <section class="mx-auto max-w-6xl px-4 pt-16" aria-labelledby="favs">
+    <h2 id="favs" class="text-3xl font-bold text-ocean-900">Signature bowls</h2>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {favorites.map((t) => <TreatCard treat={t} />)}
+    </div>
+  </section>
+</Site>

@@ -1,0 +1,46 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { events } from '../data/site';
+---
+<Site title="Events & Fundraisers" description="Book the Shaka Sno ATX shave ice trailer for school fundraisers, corporate events, parties and weddings in South Austin. 100–150 servings an hour.">
+  <PageHero kicker="Events & fundraisers" title={events.headline} intro={events.intro}>
+    <a href="#book" class="btn-sun mt-8">Get a quote</a>
+  </PageHero>
+
+  <section class="mx-auto max-w-6xl px-4 py-12" aria-labelledby="pricing">
+    <h2 id="pricing" class="text-3xl font-bold text-ocean-900">Flexible pricing options</h2>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {events.packages.map((p) => (
+        <div class="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-ink/5">
+          <p class="font-display text-xl font-semibold text-ocean-900">{p.name}</p>
+          <p class="mt-1 font-display text-2xl font-bold text-hibiscus">{p.price}</p>
+          <p class="mt-3 text-ink/75">{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-ocean-900 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-3xl font-bold">Why choose Shaka Sno?</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {events.why.map((w) => (
+          <li class="rounded-3xl bg-white/10 p-5"><p class="font-display text-lg font-semibold text-banana">{w.title}</p><p class="mt-1 text-white/85">{w.desc}</p></li>
+        ))}
+      </ul>
+      <div class="mt-8">
+        <p class="font-display text-lg">Great for:</p>
+        <ul class="mt-2 flex flex-wrap gap-2">{events.types.map((t) => <li class="rounded-full bg-white/10 px-4 py-1">{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="mx-auto max-w-3xl scroll-mt-24 px-4 py-14">
+    <p class="font-display text-lg font-semibold text-hibiscus">Book us early, dates fill fast!</p>
+    <h2 class="text-3xl font-bold text-ocean-900">Request a quote</h2>
+    <p class="mt-2 text-ink/75">Tell us a little about your event and we'll get back to you with availability and pricing.</p>
+    <div class="mt-6"><ContactForm kind="event" /></div>
+  </section>
+</Site>

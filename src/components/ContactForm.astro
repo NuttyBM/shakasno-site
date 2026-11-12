@@ -1,0 +1,36 @@
+---
+import { business } from '../data/site';
+const { kind = 'contact' } = Astro.props as { kind?: 'contact' | 'event' };
+const field = 'mt-1 w-full rounded-2xl border-0 bg-sand px-4 py-3 ring-1 ring-ink/10 focus:ring-2 focus:ring-ocean';
+---
+<form method="post" action="/api/contact" class="space-y-4 rounded-3xl bg-white p-6 ring-1 ring-ink/5 sm:p-8">
+  <input type="hidden" name="kind" value={kind} />
+  <div class="hidden" aria-hidden="true"><label>Leave blank <input name="company_website" tabindex="-1" autocomplete="off" /></label></div>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <label class="block font-semibold">Full name<input name="name" required autocomplete="name" class={field} /></label>
+    <label class="block font-semibold">Email<input type="email" name="email" required autocomplete="email" class={field} /></label>
+    <label class="block font-semibold">Phone <span class="font-normal text-ink/60">(optional)</span><input type="tel" name="phone" autocomplete="tel" class={field} /></label>
+    {kind === 'event' && (
+      <label class="block font-semibold">Event date<input type="date" name="event_date" class={field} /></label>
+    )}
+  </div>
+  {kind === 'event' && (
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="block font-semibold">Event type
+        <select name="event_type" class={field}>
+          <option>School function / fundraiser</option><option>Corporate or employee event</option>
+          <option>Sports or community gathering</option><option>Birthday or milestone party</option>
+          <option>Wedding or celebration</option><option>Other</option>
+        </select>
+      </label>
+      <label class="block font-semibold">Expected guests<input type="number" name="guests" min="1" inputmode="numeric" class={field} /></label>
+    </div>
+  )}
+  <label class="block font-semibold">{kind === 'event' ? 'Location and anything else we should know' : 'Message'}<textarea name="message" rows="4" class={field}></textarea></label>
+  <label class="flex items-start gap-3 text-sm text-ink/75">
+    <input type="checkbox" name="sms_consent" value="yes" class="mt-1 h-4 w-4 accent-ocean" />
+    <span>I agree to receive SMS notifications, alerts and occasional marketing from {business.name}. Message frequency varies. Message and data rates may apply. Text HELP to {business.phone} for help, reply STOP to unsubscribe. See our <a href="/privacy-policy" class="underline">privacy policy</a>. Optional.</span>
+  </label>
+  <button class="btn-primary w-full sm:w-auto">{kind === 'event' ? 'Request a quote' : 'Send message'}</button>
+  <p class="text-sm text-ink/60">Rather talk? Call or text <a href={business.phoneHref} class="font-semibold text-ocean underline">{business.phone}</a>.</p>
+</form>

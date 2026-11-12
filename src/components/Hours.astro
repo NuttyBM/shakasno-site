@@ -1,0 +1,17 @@
+---
+import { hours, hoursNote, business } from '../data/site';
+const { tone = 'light' } = Astro.props as { tone?: 'light' | 'dark' };
+---
+<div>
+  {hours.length > 0 ? (
+    <dl class="space-y-1">
+      {hours.map((h) => (
+        <div class="flex justify-between gap-6"><dt class="font-semibold">{h.days}</dt><dd>{h.time}</dd></div>
+      ))}
+    </dl>
+  ) : null}
+  <p class={hours.length ? 'mt-3 text-sm opacity-80' : ''}>
+    {hoursNote}{' '}
+    <a href={business.social.instagram} class={`font-semibold underline ${tone === 'dark' ? 'text-banana' : 'text-ocean'}`} rel="noopener">@shakasnoatx</a>
+  </p>
+</div>

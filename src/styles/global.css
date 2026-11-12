@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/nunito';
+
+/* "Island Stand" design tokens */
+@theme {
+  --color-ocean-950: #062a33;
+  --color-ocean-900: #0a3d4a;
+  --color-ocean: #0e7c86;
+  --color-lagoon: #2fc4c9;
+  --color-hibiscus: #e8466b;
+  --color-strawberry: #e63946;
+  --color-banana: #ffd23f;
+  --color-mango: #ffb627;
+  --color-bluerazz: #2b8cff;
+  --color-sand: #fff6e9;
+  --color-shell: #ffe9cf;
+  --color-ink: #1b2a33;
+
+  --font-display: 'Fredoka Variable', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito Variable', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-sand text-ink font-body antialiased; }
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+
+/* Rainbow stripe: strawberry / banana / blue raspberry, from the signature Rainbow bowl */
+.rainbow-stripe {
+  background: linear-gradient(90deg,
+    var(--color-strawberry) 0 33.33%,
+    var(--color-banana) 33.33% 66.66%,
+    var(--color-bluerazz) 66.66% 100%);
+}
+.wave-bottom {
+  -webkit-mask: radial-gradient(28px 14px at 50% 100%, #0000 98%, #000) 50% / 56px 100%;
+          mask: radial-gradient(28px 14px at 50% 100%, #0000 98%, #000) 50% / 56px 100%;
+}
+.photo-frame { background: linear-gradient(135deg, var(--color-shell), var(--color-lagoon)); }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-lg font-semibold transition hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-bluerazz; }
+@utility btn-primary { @apply btn bg-hibiscus text-white shadow-[0_4px_0_#a8223f] hover:bg-strawberry; }
+@utility btn-secondary { @apply btn bg-white text-ocean-900 ring-2 ring-ocean-900/15 hover:ring-ocean; }
+@utility btn-sun { @apply btn bg-banana text-ink shadow-[0_4px_0_#c99a00]; }

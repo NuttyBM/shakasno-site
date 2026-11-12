@@ -1,0 +1,15 @@
+---
+import type { Treat } from '../data/site';
+const { treat } = Astro.props as { treat: Treat };
+---
+<article class="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-ink/5">
+  <div class="photo-frame aspect-square overflow-hidden">
+    <img src={treat.image} alt={treat.alt} loading="lazy" decoding="async" width="600" height="600"
+      class="h-full w-full object-cover transition duration-500 group-hover:scale-105" onerror="this.style.opacity=0" />
+  </div>
+  <div class="p-5">
+    <h3 class="text-xl font-semibold text-ocean-900">{treat.name}</h3>
+    <p class="mt-1 font-semibold text-hibiscus">{treat.flavors}</p>
+    <p class="mt-2 text-sm text-ink/75">{treat.toppings}</p>
+  </div>
+</article>

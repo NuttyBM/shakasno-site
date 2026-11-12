@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import { business } from '../data/site';
+---
+<Site title="Gift Cards" description="Give the gift of shave ice. Buy a Shaka Sno ATX e-gift card or check your balance.">
+  <PageHero kicker="Gift cards" title="Give the gift of shave ice" intro="E-gift cards are delivered by email or text and work at the window. Perfect for teachers, coaches, birthdays and anyone who deserves a treat." />
+  <section class="mx-auto grid max-w-4xl gap-6 px-4 py-12 sm:grid-cols-2">
+    <a href={business.giftCards.buy} rel="noopener" class="group rounded-3xl bg-hibiscus p-8 text-white shadow-[0_6px_0_#a8223f] transition hover:-translate-y-1">
+      <p class="text-4xl">🎁</p>
+      <h2 class="mt-3 text-2xl font-bold">Buy an e-gift card</h2>
+      <p class="mt-2 text-white/85">Pick an amount and send it in a couple of minutes.</p>
+      <p class="mt-4 font-display font-semibold">Buy now →</p>
+    </a>
+    <a href={business.giftCards.balance} rel="noopener" class="group rounded-3xl bg-white p-8 ring-1 ring-ink/10 transition hover:-translate-y-1">
+      <p class="text-4xl">🔎</p>
+      <h2 class="mt-3 text-2xl font-bold text-ocean-900">Check your balance</h2>
+      <p class="mt-2 text-ink/75">See what's left on a Shaka Sno gift card.</p>
+      <p class="mt-4 font-display font-semibold text-ocean">Check balance →</p>
+    </a>
+    <p class="text-sm text-ink/60 sm:col-span-2">Gift cards are processed securely by Square.</p>
+  </section>
+</Site>

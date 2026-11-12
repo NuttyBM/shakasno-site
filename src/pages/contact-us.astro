@@ -1,0 +1,38 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Hours from '../components/Hours.astro';
+import { business, jobs } from '../data/site';
+---
+<Site title="Contact" description="Contact Shaka Sno ATX with questions or to book shave ice for your event. 12915 Nutty Brown Rd., Austin, TX.">
+  <PageHero kicker="Contact us" title="Questions? Want us at your party?" intro="Send us a note about anything, or ask about booking Shaka Sno for an event or party." />
+  <section class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr]">
+    <div>
+      <p id="form-error" hidden class="mb-4 rounded-2xl bg-hibiscus/10 p-4 font-semibold text-hibiscus">
+        Sorry, your message didn't go through. Please call or text <a href={business.phoneHref} class="underline">{business.phone}</a>.
+      </p>
+      <ContactForm />
+    </div>
+    <aside class="space-y-6">
+      <div class="rounded-3xl bg-white p-6 ring-1 ring-ink/5">
+        <h2 class="text-2xl font-bold text-ocean-900">Find us</h2>
+        <address class="mt-3 not-italic">{business.address.street}<br />{business.address.city}, {business.address.region} {business.address.zip}</address>
+        <a href={business.mapsUrl} rel="noopener" class="mt-2 inline-block font-semibold text-ocean underline">Get directions</a>
+        <p class="mt-4"><a href={business.phoneHref} class="font-display text-xl font-semibold text-hibiscus">{business.phone}</a></p>
+        {business.email && <p><a href={`mailto:${business.email}`} class="underline">{business.email}</a></p>}
+      </div>
+      <div class="rounded-3xl bg-white p-6 ring-1 ring-ink/5">
+        <h2 class="text-2xl font-bold text-ocean-900">Hours</h2>
+        <div class="mt-3"><Hours /></div>
+      </div>
+      <div id="jobs" class="rounded-3xl bg-shell p-6">
+        <h2 class="text-2xl font-bold text-ocean-900">Jobs</h2>
+        <p class="mt-2">{jobs}</p>
+      </div>
+    </aside>
+  </section>
+  <script>
+    if (new URLSearchParams(location.search).has('error')) document.getElementById('form-error')?.removeAttribute('hidden');
+  </script>
+</Site>
