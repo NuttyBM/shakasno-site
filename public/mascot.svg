@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" role="img" aria-labelledby="t">
+  <title id="t">Shaka Sno mascot: a happy rainbow shave ice throwing a shaka</title>
+  <defs>
+    <clipPath id="dome"><path d="M92 214 C80 150 120 92 178 84 C200 62 246 66 262 92 C312 100 332 160 316 214 Z"/></clipPath>
+  </defs>
+  <g stroke="#1d1d1b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- backdrop -->
+    <circle cx="200" cy="215" r="168" fill="#33b8c1" stroke="none"/>
+    <!-- palm leaves -->
+    <path d="M300 170 C340 120 380 120 392 140 C360 140 340 160 318 186 Z" fill="#4f9d3a"/>
+    <path d="M306 196 C360 180 388 200 390 220 C360 206 336 208 312 214 Z" fill="#6cb84a"/>
+    <path d="M96 176 C60 130 20 134 10 154 C42 152 64 170 84 196 Z" fill="#4f9d3a"/>
+    <!-- feet -->
+    <ellipse cx="166" cy="418" rx="34" ry="16" fill="#e8466b"/>
+    <ellipse cx="236" cy="418" rx="34" ry="16" fill="#e8466b"/>
+    <path d="M176 380 L172 404 M226 380 L230 404" fill="none"/>
+    <!-- left arm waving -->
+    <path d="M118 270 C90 268 70 250 62 226" fill="none" stroke-width="16"/>
+    <path d="M118 270 C90 268 70 250 62 226" fill="none" stroke="#ffd23f" stroke-width="7"/>
+    <circle cx="60" cy="218" r="16" fill="#ffd23f"/>
+    <!-- cup body -->
+    <path d="M96 210 L304 210 L278 388 Q200 402 122 388 Z" fill="#ffd23f"/>
+    <path d="M110 300 Q200 316 290 300" fill="none" stroke-width="4" opacity=".35"/>
+    <!-- rainbow dome -->
+    <g clip-path="url(#dome)" stroke="none">
+      <g transform="rotate(-22 200 150)">
+        <rect x="0" y="0" width="420" height="104" fill="#e63946"/>
+        <rect x="0" y="104" width="420" height="30" fill="#ff8a1f"/>
+        <rect x="0" y="134" width="420" height="30" fill="#ffd23f"/>
+        <rect x="0" y="164" width="420" height="30" fill="#4fb848"/>
+        <rect x="0" y="194" width="420" height="120" fill="#2b8cff"/>
+      </g>
+      <!-- ice texture -->
+      <g fill="#fff" opacity=".55">
+        <circle cx="150" cy="130" r="5"/><circle cx="210" cy="110" r="4"/><circle cx="260" cy="150" r="5"/>
+        <circle cx="120" cy="180" r="4"/><circle cx="290" cy="190" r="4"/><circle cx="190" cy="170" r="3"/>
+      </g>
+    </g>
+    <path d="M92 214 C80 150 120 92 178 84 C200 62 246 66 262 92 C312 100 332 160 316 214 Z" fill="none"/>
+    <!-- snowcap drizzle -->
+    <path d="M168 82 C190 72 230 72 250 86 C244 96 240 104 234 102 C230 94 222 96 218 104 C212 112 206 94 198 96 C190 98 190 108 182 106 C176 104 178 92 168 82 Z" fill="#fffaf0" stroke-width="5"/>
+    <!-- cup rim -->
+    <rect x="86" y="204" width="228" height="22" rx="11" fill="#fff6e9"/>
+    <!-- hibiscus -->
+    <g transform="translate(110 142) rotate(-15)">
+      <g fill="#ff5c8a" stroke-width="5">
+        <ellipse cx="0" cy="-22" rx="14" ry="20"/><ellipse cx="21" cy="-7" rx="14" ry="20" transform="rotate(72 21 -7)"/>
+        <ellipse cx="13" cy="18" rx="14" ry="20" transform="rotate(144 13 18)"/><ellipse cx="-13" cy="18" rx="14" ry="20" transform="rotate(216 -13 18)"/>
+        <ellipse cx="-21" cy="-7" rx="14" ry="20" transform="rotate(288 -21 -7)"/>
+      </g>
+      <circle r="7" fill="#ffd23f" stroke-width="4"/>
+      <path d="M0 0 L18 -20" stroke-width="4"/><circle cx="20" cy="-22" r="4" fill="#ffd23f" stroke-width="3"/>
+    </g>
+    <!-- face -->
+    <ellipse cx="162" cy="262" rx="11" ry="16" fill="#1d1d1b" stroke="none"/>
+    <ellipse cx="238" cy="262" rx="11" ry="16" fill="#1d1d1b" stroke="none"/>
+    <circle cx="166" cy="255" r="4" fill="#fff" stroke="none"/><circle cx="242" cy="255" r="4" fill="#fff" stroke="none"/>
+    <ellipse cx="136" cy="292" rx="14" ry="8" fill="#ff7a8a" stroke="none" opacity=".75"/>
+    <ellipse cx="264" cy="292" rx="14" ry="8" fill="#ff7a8a" stroke="none" opacity=".75"/>
+    <path d="M160 296 Q200 300 240 296 Q236 344 200 346 Q164 344 160 296 Z" fill="#7a1f2b"/>
+    <path d="M176 330 Q200 316 224 330 Q214 344 200 344 Q186 344 176 330 Z" fill="#ff6f8a" stroke-width="4"/>
+    <!-- right arm + shaka hand -->
+    <path d="M284 268 C312 262 326 240 332 214" fill="none" stroke-width="16"/>
+    <path d="M284 268 C312 262 326 240 332 214" fill="none" stroke="#ffd23f" stroke-width="7"/>
+    <g transform="translate(338 186) rotate(12)" fill="#ffd23f">
+      <path d="M-26 -4 C-52 -18 -72 -30 -68 -42 C-62 -54 -40 -40 -16 -26 Z"/>
+      <path d="M20 -14 C30 -40 38 -66 50 -64 C62 -62 50 -32 36 -6 Z"/>
+      <rect x="-32" y="-28" width="66" height="56" rx="22"/>
+      <path d="M-14 -26 V-6 M2 -27 V-6 M18 -25 V-6" fill="none" stroke-width="4"/>
+    </g>
+  </g>
+</svg>
