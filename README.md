@@ -4,7 +4,7 @@ Rebuild of shakasnoatx.com (currently a LeadConnector / GoHighLevel funnel) as a
 
 ## Stack & commands
 
-- Astro 7 + Tailwind CSS v4, static output → `dist/`, hosted on Cloudflare Pages. Node 22.12+.
+- Astro 7 + Tailwind CSS v4, static output → `dist/`, hosted on Cloudflare Pages. Node 22.23.4+.
 - `npm install` · `npm run dev` (http://localhost:4321) · `npm run build` · `npm run preview`
 - `npm run build` first runs `scripts/fetch-images.mjs`, which downloads the original photos from the old site's CDN into `public/images/` if they're missing. **Run it once on a computer with normal internet and commit `public/images/`** so the site stops depending on the old host.
 - `npm run dev:functions`: builds and runs the site with the contact form function at http://localhost:8788 (put `FORM_WEBHOOK_URL=...` in `.dev.vars` to test).
@@ -28,7 +28,7 @@ Rebuild of shakasnoatx.com (currently a LeadConnector / GoHighLevel funnel) as a
 ## Deploy to Cloudflare Pages
 
 1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick `NuttyBM/shakasno-site`.
-2. Framework preset **Astro**. Build command `npm run build`, output directory `dist`. Env var `NODE_VERSION=22.12.0` if needed (`.node-version` is included).
+2. Framework preset **Astro**. Build command `npm run build`, output directory `dist`. Env var `NODE_VERSION=22.23.4` (Astro 7 needs at least this; `.node-version` matches).
 3. Settings → Variables and secrets: add `FORM_WEBHOOK_URL` (see below).
 4. When happy with the `*.pages.dev` preview, add the custom domain `shakasnoatx.com` (+ `www`) to the Pages project and point DNS away from LeadConnector.
 
