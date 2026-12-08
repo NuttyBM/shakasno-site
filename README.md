@@ -1,20 +1,20 @@
 # Shaka Sno ATX website
 
-Rebuild of shakasnoatx.com (currently a LeadConnector / GoHighLevel funnel) as a fast static site on Cloudflare Pages. Hawaiian shave ice trailer at 12915 Nutty Brown Rd., Austin, TX 78737.
+Rebuild of shakasnoatx.com (currently a LeadConnector / GoHighLevel funnel) as a fast static site on Cloudflare Workers (static assets + a small Worker for the form). Hawaiian shave ice trailer at 12915 Nutty Brown Rd., Austin, TX 78737.
 
 ## Stack & commands
 
-- Astro 7 + Tailwind CSS v4, static output → `dist/`, hosted on Cloudflare Pages. Node 22.23.4+.
+- Astro 7 + Tailwind CSS v4, static output → `dist/`, served by a Cloudflare Worker (`wrangler.jsonc`, same setup as dkd-roofing-site). Node 22.23.4+.
 - `npm install` · `npm run dev` (http://localhost:4321) · `npm run build` · `npm run preview`
 - `npm run build` first runs `scripts/fetch-images.mjs`, which downloads the original photos from the old site's CDN into `public/images/` if they're missing. **Run it once on a computer with normal internet and commit `public/images/`** so the site stops depending on the old host.
-- `npm run dev:functions`: builds and runs the site with the contact form function at http://localhost:8788 (put `FORM_WEBHOOK_URL=...` in `.dev.vars` to test).
+- `npm run dev:worker`: builds and runs the site with the contact form Worker at http://localhost:8788 (put `FORM_WEBHOOK_URL=...` in `.dev.vars` to test). `npm run deploy` deploys from your own machine.
 
 ## Where things live
 
 - `src/data/site.ts`: **all business content** (phone, address, hours, signature bowls, special, FAQ, event packages, gift card links). Edit here, not in page markup. `TODO` comments mark content the old site was missing.
 - `src/layouts/Site.astro`: header, footer, mobile Call / Directions / Book bar, SEO tags and LocalBusiness schema.
 - `src/pages/`: `/`, `/menu`, `/events`, `/giftcards`, `/contact-us`, `/thanks`, `/privacy-policy`, `404`, `sitemap.xml`.
-- `functions/api/contact.ts`: Pages Function behind the contact and event-quote forms. Forwards each submission as JSON to `FORM_WEBHOOK_URL`.
+- `worker/index.ts`: Worker entry; sends `/api/contact` to `worker/contact.ts`, everything else to the built site. The form handler forwards each submission as JSON to `FORM_WEBHOOK_URL`.
 - `public/_redirects`: 301s from old URLs (`/home`, `/events-383196`). `public/_headers`: security and cache headers.
 - `ss-reference/`: inventory of the old site (text, links, image sources).
 
@@ -25,12 +25,13 @@ Rebuild of shakasnoatx.com (currently a LeadConnector / GoHighLevel funnel) as a
 - Type: Fredoka (headings, rounded and friendly), Nunito (body).
 - Mobile-first: check every page at 390px.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers)
 
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick `NuttyBM/shakasno-site`.
-2. Framework preset **Astro**. Build command `npm run build`, output directory `dist`. Env var `NODE_VERSION=22.23.4` (Astro 7 needs at least this; `.node-version` matches).
-3. Settings → Variables and secrets: add `FORM_WEBHOOK_URL` (see below).
-4. When happy with the `*.pages.dev` preview, add the custom domain `shakasnoatx.com` (+ `www`) to the Pages project and point DNS away from LeadConnector.
+The Worker `shakasno-site` is connected to this repo (Workers & Pages → shakasno-site → Settings → Build). Every push to `main` builds and deploys.
+- Build command: `npm run build` · Deploy command: `npx wrangler deploy` · Node version comes from `.node-version` (Astro 7 needs 22.23.4+).
+- Preview URL: `shakasno-site.<account>.workers.dev` (enabled in `wrangler.jsonc`).
+- Settings → Variables and secrets: add `FORM_WEBHOOK_URL` (see below). `keep_vars` stops deploys from wiping it.
+- When happy, Settings → Domains & Routes → add custom domain `shakasnoatx.com` (+ `www`) and point DNS away from LeadConnector.
 
 ### Contact form
 

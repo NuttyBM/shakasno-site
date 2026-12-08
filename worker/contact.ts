@@ -1,13 +1,13 @@
-// Cloudflare Pages Function: receives the contact / event quote form.
+// Form handler (called from worker/index.ts): receives the contact / event quote form.
 // Forwards each submission as JSON to FORM_WEBHOOK_URL (e.g. a GoHighLevel inbound webhook,
-// Zapier, Make, or Slack). Set it in Cloudflare: Pages project → Settings → Variables and secrets.
+// Zapier, Make, or Slack). Set it in Cloudflare: Worker → Settings → Variables and secrets.
 // Without it, the form answers with a friendly "please call us" error.
 
-interface Env { FORM_WEBHOOK_URL?: string }
+export interface Env { FORM_WEBHOOK_URL?: string }
 
-const clean = (v: FormDataEntryValue | null, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+const clean = (v: unknown, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export async function handleContact(request: Request, env: Env): Promise<Response> {
   const form = await request.formData();
   const back = (q: string) => Response.redirect(new URL(`/contact-us?${q}#main`, request.url).href, 303);
 
@@ -38,4 +38,4 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   });
   if (!res.ok) return back('error=send');
   return Response.redirect(new URL('/thanks', request.url).href, 303);
-};
+}
