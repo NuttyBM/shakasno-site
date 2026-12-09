@@ -41,7 +41,7 @@ const jsonLd = {
   <link rel="canonical" href={canonical} />
   {noindex && <meta name="robots" content="noindex" />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#0e7c86" />
+  <meta name="theme-color" content="#43b6b5" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content={business.name} />
   <meta property="og:title" content={fullTitle} />
@@ -54,22 +54,22 @@ const jsonLd = {
 <body class="min-h-screen pb-20 md:pb-0">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
   <div class="rainbow-stripe h-1.5"></div>
-  <header class="sticky top-0 z-40 bg-ocean/95 text-white backdrop-blur">
+  <header class="sticky top-0 z-40 bg-logo-teal/95 text-ink backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
       <a href="/" class="flex items-center gap-3" aria-label={`${business.name} home`}>
         <img src="/images/logo.png" alt="" width="48" height="48" class="h-12 w-12 rounded-full bg-white object-contain p-0.5" onerror="this.style.display='none'" />
-        <span class="font-display text-2xl font-bold leading-none">Shaka Sno <span class="text-banana">ATX</span></span>
+        <span class="font-display text-2xl font-bold leading-none">Shaka Sno <span class="text-white [paint-order:stroke] [-webkit-text-stroke:5px_#1b2a33]">ATX</span></span>
       </a>
       <nav aria-label="Main" class="hidden md:block">
         <ul class="flex items-center gap-1 font-display text-lg">
           {nav.map((n) => (
-            <li><a href={n.href} class={`rounded-full px-4 py-2 transition hover:bg-white/10 ${path === n.href ? 'bg-white/15 text-banana' : ''}`} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
+            <li><a href={n.href} class={`rounded-full px-4 py-2 transition hover:bg-white/35 ${path === n.href ? 'bg-white/40 font-semibold' : ''}`} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>
           ))}
           <li class="ml-2"><a href="/events#book" class="btn-sun !py-2 !text-base">Book an event</a></li>
         </ul>
       </nav>
       <details class="relative md:hidden">
-        <summary class="list-none cursor-pointer rounded-full bg-white/10 px-4 py-2 font-display font-semibold [&::-webkit-details-marker]:hidden">Menu ☰</summary>
+        <summary class="list-none cursor-pointer rounded-full bg-white/35 px-4 py-2 font-display font-semibold [&::-webkit-details-marker]:hidden">Menu ☰</summary>
         <ul class="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl bg-white py-2 text-ink shadow-xl">
           <li><a href="/" class="block px-5 py-3 font-display text-lg hover:bg-sand">Home</a></li>
           {nav.map((n) => <li><a href={n.href} class="block px-5 py-3 font-display text-lg hover:bg-sand">{n.label}</a></li>)}
@@ -81,43 +81,43 @@ const jsonLd = {
 
   <main id="main"><slot /></main>
 
-  <footer class="mt-20 bg-ocean-950 text-white/85">
+  <footer class="mt-20 bg-logo-teal text-ink/85">
     <div class="rainbow-stripe h-1.5"></div>
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <p class="font-display text-2xl font-bold text-white">Shaka Sno <span class="text-banana">ATX</span></p>
+        <p class="font-display text-2xl font-bold text-ink">Shaka Sno <span class="text-white [paint-order:stroke] [-webkit-text-stroke:5px_#1b2a33]">ATX</span></p>
         <p class="mt-3 text-sm">{business.description}</p>
         <div class="mt-4 flex gap-3">
-          <a href={business.social.instagram} rel="noopener" class="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20">Instagram</a>
-          <a href={business.social.facebook} rel="noopener" class="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20">Facebook</a>
+          <a href={business.social.instagram} rel="noopener" class="rounded-full bg-white/35 px-4 py-2 text-sm font-semibold hover:bg-white/55">Instagram</a>
+          <a href={business.social.facebook} rel="noopener" class="rounded-full bg-white/35 px-4 py-2 text-sm font-semibold hover:bg-white/55">Facebook</a>
         </div>
       </div>
       <div>
-        <h2 class="font-display text-lg font-semibold text-white">Find us</h2>
+        <h2 class="font-display text-lg font-semibold text-ink">Find us</h2>
         <address class="mt-3 not-italic">
           {business.address.street}<br />{business.address.city}, {business.address.region} {business.address.zip}
         </address>
-        <a href={business.mapsUrl} rel="noopener" class="mt-2 inline-block font-semibold text-banana underline">Get directions</a>
-        <p class="mt-3"><a href={business.phoneHref} class="font-semibold hover:text-white">{business.phone}</a></p>
-        {business.email && <p><a href={`mailto:${business.email}`} class="hover:text-white">{business.email}</a></p>}
+        <a href={business.mapsUrl} rel="noopener" class="mt-2 inline-block font-semibold text-ink underline">Get directions</a>
+        <p class="mt-3"><a href={business.phoneHref} class="font-semibold hover:text-hibiscus">{business.phone}</a></p>
+        {business.email && <p><a href={`mailto:${business.email}`} class="hover:text-hibiscus">{business.email}</a></p>}
       </div>
       <div>
-        <h2 class="font-display text-lg font-semibold text-white">Hours</h2>
-        <div class="mt-3 text-sm"><Hours tone="dark" /></div>
+        <h2 class="font-display text-lg font-semibold text-ink">Hours</h2>
+        <div class="mt-3 text-sm"><Hours tone="teal" /></div>
       </div>
       <div>
-        <h2 class="font-display text-lg font-semibold text-white">More</h2>
+        <h2 class="font-display text-lg font-semibold text-ink">More</h2>
         <ul class="mt-3 space-y-2 text-sm">
-          <li><a href="/menu" class="hover:text-white">Full menu</a></li>
-          <li><a href="/events" class="hover:text-white">Events &amp; fundraisers</a></li>
-          <li><a href={business.giftCards.buy} rel="noopener" class="hover:text-white">Buy a gift card</a></li>
-          <li><a href={business.giftCards.balance} rel="noopener" class="hover:text-white">Check gift card balance</a></li>
-          <li><a href="/contact-us#jobs" class="hover:text-white">Jobs</a></li>
-          <li><a href="/privacy-policy" class="hover:text-white">Privacy policy</a></li>
+          <li><a href="/menu" class="hover:text-hibiscus">Full menu</a></li>
+          <li><a href="/events" class="hover:text-hibiscus">Events &amp; fundraisers</a></li>
+          <li><a href={business.giftCards.buy} rel="noopener" class="hover:text-hibiscus">Buy a gift card</a></li>
+          <li><a href={business.giftCards.balance} rel="noopener" class="hover:text-hibiscus">Check gift card balance</a></li>
+          <li><a href="/contact-us#jobs" class="hover:text-hibiscus">Jobs</a></li>
+          <li><a href="/privacy-policy" class="hover:text-hibiscus">Privacy policy</a></li>
         </ul>
       </div>
     </div>
-    <p class="border-t border-white/10 py-6 text-center text-xs text-white/60">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
+    <p class="border-t border-ink/15 py-6 text-center text-xs text-ink/70">© {new Date().getFullYear()} {business.name}. All rights reserved.</p>
   </footer>
 
   <!-- Mobile action bar -->

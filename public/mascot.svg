@@ -5,7 +5,7 @@
   </defs>
   <g stroke="#1d1d1b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
     <!-- backdrop -->
-    <circle cx="200" cy="215" r="168" fill="#33b8c1" stroke="none"/>
+    <circle cx="200" cy="215" r="168" fill="#43b6b5" stroke="none"/>
     <!-- palm leaves -->
     <path d="M300 170 C340 120 380 120 392 140 C360 140 340 160 318 186 Z" fill="#4f9d3a"/>
     <path d="M306 196 C360 180 388 200 390 220 C360 206 336 208 312 214 Z" fill="#6cb84a"/>

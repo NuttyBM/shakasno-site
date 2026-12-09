@@ -8,6 +8,9 @@
   --color-ocean-900: #0a3d4a;
   --color-ocean: #0e7c86;
   --color-lagoon: #2fc4c9;
+  /* Teals sampled from the Shaka Sno logo: the circle, and the darker "ATX" lettering */
+  --color-logo-teal: #43b6b5;
+  --color-logo-teal-dark: #208a84;
   --color-hibiscus: #e8466b;
   --color-strawberry: #e63946;
   --color-banana: #ffd23f;

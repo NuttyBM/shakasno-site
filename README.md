@@ -20,7 +20,7 @@ Rebuild of shakasnoatx.com (currently a LeadConnector / GoHighLevel funnel) as a
 
 ## Design: "Island Stand"
 
-- Colors (tokens in `src/styles/global.css`): `ocean-950/900/ocean` deep teals, `lagoon`, `hibiscus` (main CTA), `banana` (secondary CTA), `sand`/`shell` backgrounds, `ink` text.
+- Colors (tokens in `src/styles/global.css`): `logo-teal` (#43b6b5, sampled from the logo) for header, page banners and footer with dark `ink` text; `ocean-950/900/ocean` deep teals, `lagoon`, `hibiscus` (main CTA), `banana` (secondary CTA), `sand`/`shell` backgrounds, `ink` text.
 - Rainbow stripe motif (strawberry / banana / blue raspberry) from the signature Shaka Sno Rainbow bowl.
 - Mascot: `public/mascot.svg`, a happy rainbow shave ice throwing a shaka (based on the logo). Used on the 404 and thanks pages.
 - Type: Fredoka (headings, rounded and friendly), Nunito (body).

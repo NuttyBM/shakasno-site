@@ -5,21 +5,21 @@ import Hours from '../components/Hours.astro';
 import { business, favorites, special, faqs, events } from '../data/site';
 ---
 <Site>
-  <section class="relative overflow-hidden bg-ocean text-white">
+  <section class="relative overflow-hidden bg-logo-teal text-ink">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-20 pt-10 md:grid-cols-2 md:pt-16">
       <div>
-        <p class="font-display text-xl font-medium text-white/90">Aloha, Austin 🤙</p>
-        <h1 class="mt-2 text-5xl font-bold leading-[1.05] sm:text-6xl">Hawaiian shave ice, <span class="text-banana">fluffy</span> as fresh snow.</h1>
-        <p class="mt-5 max-w-lg text-lg text-white/85">{business.heroBlurb}</p>
+        <p class="font-display text-xl font-medium text-ink/85">Aloha, Austin 🤙</p>
+        <h1 class="mt-2 text-5xl font-bold leading-[1.05] sm:text-6xl">Hawaiian shave ice, <span class="text-white [paint-order:stroke] [-webkit-text-stroke:8px_#1b2a33]">fluffy</span> as fresh snow.</h1>
+        <p class="mt-5 max-w-lg text-lg text-ink/85">{business.heroBlurb}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="/menu" class="btn-primary">See the menu</a>
           <a href="/events" class="btn-secondary">Book us for an event</a>
         </div>
-        <p class="mt-6 text-sm text-white/75">📍 {business.address.street}, {business.address.city} · <a href={business.mapsUrl} class="underline" rel="noopener">Directions</a></p>
+        <p class="mt-6 text-sm text-ink/75">📍 {business.address.street}, {business.address.city} · <a href={business.mapsUrl} class="underline" rel="noopener">Directions</a></p>
       </div>
       <div class="relative">
         <div class="absolute -inset-6 rounded-full bg-white/20 blur-3xl"></div>
-        <div class="photo-frame relative mx-auto aspect-square max-w-md overflow-hidden rounded-[2.5rem] ring-8 ring-white/10">
+        <div class="photo-frame relative mx-auto aspect-square max-w-md overflow-hidden rounded-[2.5rem] ring-8 ring-white/40">
           <img src="/images/rainbow.png" alt="Shaka Sno Rainbow shave ice" width="800" height="800" fetchpriority="high" class="h-full w-full object-cover" onerror="this.style.opacity=0" />
         </div>
       </div>
