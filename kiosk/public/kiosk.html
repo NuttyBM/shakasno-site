@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#43b6b5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Order here</title>
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/kiosk.css">
+</head>
+<body>
+  <!-- Welcome -->
+  <section id="welcome" class="screen welcome">
+    <div class="rainbow"></div>
+    <button class="welcome-tap" id="start" aria-label="Tap to order">
+      <img class="welcome-logo" id="logo" alt="">
+      <span class="welcome-name display" id="welcomeName"></span>
+      <span class="welcome-cta display">Tap to order</span>
+      <span class="welcome-sub">Pay with card here, or cash at the window</span>
+    </button>
+    <p class="offline-note hidden" id="offline">No internet right now. Please order at the window.</p>
+  </section>
+
+  <!-- Menu + cart -->
+  <section id="order" class="screen order hidden">
+    <header class="bar">
+      <button class="btn ghost small" id="startOver">Start over</button>
+      <h1 class="bar-title" id="truckName"></h1>
+      <span></span>
+    </header>
+    <main class="menu" id="menu"></main>
+    <aside class="cart">
+      <h2>Your order</h2>
+      <ol class="cart-lines" id="cartLines"></ol>
+      <p class="cart-empty muted" id="cartEmpty">Tap a treat to add it.</p>
+      <div class="cart-foot">
+        <div class="cart-total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+        <p class="tax-note muted" id="taxNote"></p>
+        <button class="btn big" id="checkout" disabled>Pay</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Item options -->
+  <div class="modal hidden" id="itemModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="itemTitle"></h2>
+      <p class="muted" id="itemDesc"></p>
+      <div id="itemGroups"></div>
+      <div class="qty">
+        <button class="qty-btn" id="qtyMinus" aria-label="One less">−</button>
+        <span id="qty">1</span>
+        <button class="qty-btn" id="qtyPlus" aria-label="One more">+</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="itemCancel">Back</button>
+        <button class="btn" id="itemAdd">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tip + pay -->
+  <section id="pay" class="screen center hidden">
+    <h1 class="big-title">How do you want to pay?</h1>
+    <p class="total-line">Total <strong id="payTotal"></strong></p>
+    <div id="tipBlock">
+      <p class="muted">Add a tip for the crew?</p>
+      <div class="tips" id="tips"></div>
+    </div>
+    <div class="pay-choices">
+      <button class="pay-choice card" id="payCard"><span class="icon" aria-hidden="true">💳</span><span class="display">Card</span><small>Tap, insert or swipe here</small></button>
+      <button class="pay-choice cash" id="payCash"><span class="icon" aria-hidden="true">💵</span><span class="display">Cash</span><small>Pay at the window</small></button>
+    </div>
+    <button class="btn ghost" id="payBack">Back to my order</button>
+  </section>
+
+  <!-- Card in progress -->
+  <section id="paying" class="screen center hidden">
+    <div class="reader-anim" aria-hidden="true">💳</div>
+    <h1 class="big-title" id="payingTitle">Tap, insert or swipe your card on the reader</h1>
+    <p class="total-line">Total <strong id="payingTotal"></strong></p>
+    <p class="fail hidden" id="payingFail"></p>
+    <div class="row-actions">
+      <button class="btn hidden" id="retryCard">Try card again</button>
+      <button class="btn alt" id="toCash">Pay cash instead</button>
+      <button class="btn ghost" id="cancelPay">Cancel order</button>
+    </div>
+    <button class="btn warn small test-only hidden" id="simulate">Test mode: pretend a card was tapped</button>
+  </section>
+
+  <!-- Done -->
+  <section id="thanks" class="screen center hidden">
+    <img class="thanks-mascot" id="mascot" alt="">
+    <p class="thanks-kicker display" id="thanksKicker">Thank you!</p>
+    <p class="muted">Your number is</p>
+    <p class="order-number display" id="orderNumber"></p>
+    <p class="thanks-note" id="thanksNote"></p>
+    <button class="btn" id="newOrder">New order</button>
+  </section>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script type="module" src="/kiosk.js"></script>
+</body>
+</html>

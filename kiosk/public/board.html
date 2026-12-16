@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Now serving</title>
+  <link rel="stylesheet" href="/app.css">
+  <style>
+    body { background: var(--brand); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+    header { text-align: center; padding: 2vh; }
+    header img { max-height: 16vh; border-radius: 20px; }
+    main { flex: 1; display: grid; grid-template-columns: 1fr 1.4fr; gap: 2vw; padding: 0 2vw 2vw; }
+    section { background: rgb(255 255 255 / .9); border-radius: 28px; padding: 2vh 2vw; display: flex; flex-direction: column; }
+    h2 { font-size: 5vh; text-align: center; }
+    .nums { display: flex; flex-wrap: wrap; gap: 1.5vw; justify-content: center; align-content: flex-start; flex: 1; padding-top: 2vh; }
+    .n { font-family: var(--display); font-weight: 700; font-size: 9vh; line-height: 1; padding: .1em .35em; border-radius: 20px; }
+    #making .n { color: var(--muted); }
+    #ready .n { background: var(--accent); color: #fff; }
+    #ready .n:first-child { animation: pop 1s ease-out; }
+    @keyframes pop { from { transform: scale(1.4); } }
+    .conn { position: fixed; right: 12px; bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header><img id="logo" alt=""></header>
+  <main>
+    <section><h2>Making</h2><div class="nums" id="making"></div></section>
+    <section><h2>Ready! 🤙</h2><div class="nums" id="ready"></div></section>
+  </main>
+  <span class="conn"><span class="dot" id="conn"></span></span>
+  <script type="module">
+    import { $, applyBranding, beep, ensureLogin, keepAwake, liveOrders, loadPublic } from '/common.js';
+    const orders = new Map();
+    function render() {
+      const list = [...orders.values()];
+      $('#making').innerHTML = list.filter((o) => o.status === 'paid').sort((a, b) => a.number - b.number)
+        .map((o) => `<span class="n">${o.number}</span>`).join('');
+      $('#ready').innerHTML = list.filter((o) => o.status === 'done').sort((a, b) => (b.doneAt || '').localeCompare(a.doneAt || ''))
+        .slice(0, 6).map((o) => `<span class="n">${o.number}</span>`).join('');
+    }
+    keepAwake();
+    await ensureLogin('staff', 'Now serving screen', 'Enter the staff PIN once.');
+    try { const cfg = await loadPublic(); applyBranding(cfg.branding); $('#logo').src = cfg.branding.logo || cfg.branding.mascot || ''; } catch {}
+    liveOrders({
+      onSnapshot(list) { orders.clear(); list.forEach((o) => orders.set(o.id, o)); render(); },
+      onOrder(o) {
+        const was = orders.get(o.id)?.status;
+        if (o.status === 'cancelled') orders.delete(o.id); else orders.set(o.id, o);
+        if (o.status === 'done' && was !== 'done') beep();
+        render();
+      },
+      onStatus(on) { $('#conn').classList.toggle('on', on); },
+    });
+  </script>
+</body>
+</html>

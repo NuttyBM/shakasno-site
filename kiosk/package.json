@@ -1,0 +1,20 @@
+{
+  "name": "truck-kiosk",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-order kiosk, trailer order screen and owner page for food trucks. Multi-truck; Shaka Sno is the first.",
+  "scripts": {
+    "dev": "wrangler dev --port 8790",
+    "seed": "node scripts/seed.mjs",
+    "check": "tsc -p tsconfig.json",
+    "test": "node test/e2e.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261002.1",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.147.0"
+  },
+  "engines": { "node": ">=22" }
+}

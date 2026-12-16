@@ -1,0 +1,50 @@
+/* Shared styles. Brand colors come from the truck's settings (see applyBranding in common.js). */
+:root {
+  --brand: #43b6b5;
+  --accent: #e8466b;
+  --bg: #fff6e9;
+  --ink: #1b2a33;
+  --muted: #5c6b73;
+  --card: #fff;
+  --line: #e7dccb;
+  --good: #1f9d55;
+  --warn: #f5b301;
+  --bad: #d64545;
+  --radius: 18px;
+  --display: 'Fredoka Variable', 'Fredoka', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --body: 'Nunito Variable', 'Nunito', ui-rounded, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, .display { font-family: var(--display); font-weight: 700; margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+input, select, textarea { font: inherit; }
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; padding: .8em 1.4em; border-radius: 999px; font-weight: 800; font-family: var(--display); background: var(--accent); color: #fff; box-shadow: 0 4px 0 rgb(0 0 0 / .15); transition: transform .05s; }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgb(0 0 0 / .15); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.btn.alt { background: var(--brand); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 3px var(--line); }
+.btn.good { background: var(--good); }
+.btn.warn { background: var(--warn); color: var(--ink); }
+.btn.small { padding: .45em .9em; font-size: .9rem; }
+
+.rainbow { height: 10px; background: linear-gradient(90deg, #e63946 0 33.33%, #ffd23f 33.33% 66.66%, #2b8cff 66.66%); }
+
+/* PIN pad */
+.pin-wrap { position: fixed; inset: 0; background: rgb(6 42 51 / .85); display: grid; place-items: center; z-index: 100; padding: 16px; }
+.pin-card { background: var(--card); border-radius: 24px; padding: 28px; width: min(360px, 100%); text-align: center; }
+.pin-card h2 { font-size: 1.6rem; }
+.pin-input { width: 100%; font-size: 2rem; text-align: center; letter-spacing: .4em; padding: .3em; border: 3px solid var(--line); border-radius: 14px; margin: 12px 0; }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pin-pad button { font-size: 1.6rem; font-weight: 800; padding: 14px 0; border-radius: 14px; background: #f1ede6; }
+.pin-pad button[data-k="OK"] { background: var(--accent); color: #fff; }
+.pin-err { color: var(--bad); min-height: 1.4em; font-weight: 700; margin: 10px 0 0; }
+
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--bad); vertical-align: middle; }
+.dot.on { background: var(--good); }
+.badge { display: inline-block; padding: .15em .6em; border-radius: 999px; font-size: .8rem; font-weight: 800; background: #eee; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; z-index: 200; }

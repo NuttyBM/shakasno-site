@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner</title>
+  <link rel="stylesheet" href="/app.css">
+  <style>
+    body { background: #f7f3ee; }
+    header { background: var(--brand); padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    header h1 { flex: 1; font-size: 1.3rem; }
+    nav { display: flex; gap: 6px; padding: 10px 16px 0; flex-wrap: wrap; }
+    nav button { padding: 10px 16px; border-radius: 12px 12px 0 0; font-weight: 800; background: #e9e2d8; }
+    nav button[aria-selected="true"] { background: #fff; }
+    main { background: #fff; margin: 0 16px 24px; border-radius: 0 16px 16px 16px; padding: 18px; max-width: 1100px; }
+    h2 { font-size: 1.3rem; margin: 6px 0 12px; }
+    h3 { margin: 18px 0 8px; }
+    label { font-weight: 700; font-size: .9rem; display: flex; flex-direction: column; gap: 4px; }
+    label.inline { flex-direction: row; align-items: center; gap: 8px; }
+    input[type=text], input[type=number], input[type=date], input[type=url], select, textarea { padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; background: #fff; min-width: 0; }
+    input[type=color] { width: 48px; height: 38px; padding: 2px; border: 2px solid var(--line); border-radius: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .stat { background: #f7f3ee; border-radius: 14px; padding: 12px; }
+    .stat b { display: block; font-size: 1.6rem; font-family: var(--display); }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    td.num, th.num { text-align: right; }
+    .edit-card { border: 2px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; display: grid; gap: 10px; }
+    .edit-row { display: grid; grid-template-columns: 2fr 1fr auto auto auto; gap: 8px; align-items: end; }
+    .edit-row.item { grid-template-columns: 2fr 110px 60px auto auto auto; }
+    .opt-row { display: grid; grid-template-columns: 2fr 110px 60px auto auto; gap: 8px; align-items: center; }
+    .checks { display: flex; gap: 12px; flex-wrap: wrap; }
+    .bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+    .save-bar { position: sticky; bottom: 0; background: #fff; padding: 12px 0; border-top: 2px solid var(--line); display: flex; gap: 10px; align-items: center; }
+    .links li { margin: 8px 0; }
+    code { background: #f1ede6; padding: 2px 6px; border-radius: 6px; }
+    .warnbox { background: #fff4cc; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
+    @media (max-width: 700px) { .edit-row, .edit-row.item, .opt-row { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header><h1 id="title">Owner</h1><button class="btn small ghost" id="logout">Log out</button></header>
+  <nav role="tablist">
+    <button role="tab" data-tab="sales" aria-selected="true">Sales</button>
+    <button role="tab" data-tab="menu">Menu</button>
+    <button role="tab" data-tab="settings">Settings</button>
+    <button role="tab" data-tab="devices">Screens</button>
+  </nav>
+  <main>
+    <section id="tab-sales"></section>
+    <section id="tab-menu" class="hidden"></section>
+    <section id="tab-settings" class="hidden"></section>
+    <section id="tab-devices" class="hidden"></section>
+  </main>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
