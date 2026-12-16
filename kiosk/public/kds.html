@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders</title>
+  <link rel="stylesheet" href="/app.css">
+  <style>
+    body { background: #0f2a31; color: #fff; }
+    header { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: var(--brand); color: var(--ink); position: sticky; top: 0; z-index: 5; }
+    header h1 { font-size: 1.4rem; flex: 1; }
+    .clock { font-weight: 900; font-size: 1.2rem; }
+    main { padding: 14px; display: grid; gap: 18px; }
+    .lane h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: .08em; opacity: .8; margin-bottom: 8px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+    .ticket { background: #fff; color: var(--ink); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; border-top: 10px solid var(--good); }
+    .ticket.cash_due { border-top-color: var(--warn); }
+    .ticket.paying, .ticket.failed { border-top-color: #9aa; opacity: .75; }
+    .ticket .top { display: flex; justify-content: space-between; align-items: baseline; }
+    .ticket .num { font-family: var(--display); font-size: 2.4rem; font-weight: 700; line-height: 1; }
+    .ticket .age { font-weight: 800; color: var(--muted); }
+    .ticket .age.late { color: var(--bad); }
+    .ticket ul { margin: 0; padding-left: 0; list-style: none; font-size: 1.15rem; }
+    .ticket li { padding: 2px 0; }
+    .ticket li small { display: block; color: var(--muted); font-size: .95rem; }
+    .ticket .due { font-weight: 900; font-size: 1.2rem; background: #fff4cc; border-radius: 10px; padding: 6px 10px; }
+    .ticket .btn { width: 100%; font-size: 1.15rem; }
+    .ticket .row { display: flex; flex-direction: column; gap: 6px; }
+    .ticket .row .btn.small { width: auto; align-self: center; font-size: .9rem; }
+    .done-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .done-row button { background: #24474f; color: #fff; padding: 8px 14px; border-radius: 999px; font-weight: 800; }
+    .empty { opacity: .6; font-size: 1.1rem; }
+    dialog { border: 0; border-radius: 20px; padding: 20px; width: min(640px, 95vw); }
+    dialog h2 { margin-bottom: 8px; }
+    .so-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 8px 0 16px; }
+    .so-list label { display: flex; gap: 8px; align-items: center; background: #f6f2ec; padding: 10px; border-radius: 12px; font-weight: 700; }
+    .so-list input { width: 22px; height: 22px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Orders</h1>
+    <span><span class="dot" id="conn"></span> <span id="connText">Connecting…</span></span>
+    <button class="btn small alt" id="soldOutBtn">Sold out</button>
+    <span class="clock" id="clock"></span>
+  </header>
+  <main>
+    <section class="lane"><h2>Cash due at window</h2><div class="cards" id="cashDue"></div></section>
+    <section class="lane"><h2>Make these</h2><div class="cards" id="toMake"></div></section>
+    <section class="lane"><h2>Paying by card now</h2><div class="cards" id="paying"></div></section>
+    <section class="lane"><h2>Handed out (tap to bring back)</h2><div class="done-row" id="done"></div></section>
+  </main>
+  <dialog id="soldOut">
+    <h2>Sold out</h2>
+    <p class="muted">Checked items disappear from the kiosk right away.</p>
+    <div id="soldOutBody"></div>
+    <button class="btn" id="soldOutClose">Close</button>
+  </dialog>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script type="module" src="/kds.js"></script>
+</body>
+</html>

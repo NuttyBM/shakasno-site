@@ -9,6 +9,10 @@ Rebuild of shakasnoatx.com (currently a LeadConnector / GoHighLevel funnel) as a
 - `npm run build` first runs `scripts/fetch-images.mjs`, which downloads the original photos from the old site's CDN into `public/images/` if they're missing. **Run it once on a computer with normal internet and commit `public/images/`** so the site stops depending on the old host.
 - `npm run dev:worker`: builds and runs the site with the contact form Worker at http://localhost:8788 (put `FORM_WEBHOOK_URL=...` in `.dev.vars` to test). `npm run deploy` deploys from your own machine.
 
+## Self-order kiosk
+
+`kiosk/` is a separate Cloudflare Worker (`truck-kiosk`): customer kiosk, trailer order screen and owner page, built for many trucks. See `kiosk/README.md`.
+
 ## Where things live
 
 - `src/data/site.ts`: **all business content** (phone, address, hours, signature bowls, special, FAQ, event packages, gift card links). Edit here, not in page markup. `TODO` comments mark content the old site was missing.
